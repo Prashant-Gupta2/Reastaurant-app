@@ -1,5 +1,6 @@
 import React from 'react'
 import Summary from './components/Summary'
+import Meals from './Meals/Meals'
 
 const App = () => {
   return (
@@ -30,6 +31,9 @@ const App = () => {
         }}
       >
         <Summary />
+      </div>
+      <div>
+        <Meals/>
       </div>
     </div>
   )

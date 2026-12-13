@@ -31,11 +31,19 @@ const Meals = () => {
     <div className="container mt-5">
       <ul className="list-group shadow-lg rounded-4">
         {Dummy_meals.map((item)=>{
-         return <li className="list-group-item p-3">
+         return <li className="list-group-item p-3 d-flex justify-content-between">
+           <div>
              <h5 className="fw-bold">{item.name}</h5>
              <p className="fst-italic mb-1">{item.description}</p>
              <p className="text-danger fw-bold mb-0">
-              ${item.price.toFixed(2)} </p>      
+              ${item.price.toFixed(2)} </p>       
+           </div> 
+           <form onSubmit={(e)=> e.preventDefault()}>
+                <label className="fw-bold">Amount</label>              <input type="number" className="form-control"
+                style={{width:"55px"}} min="1" max="5" defaultValue="1"
+               />   
+               <button type="submit" className="btn btn-danger rounded-pill w-100 fw-bold">+ Add</button>   
+           </form> 
          </li>
         })}  
       </ul>

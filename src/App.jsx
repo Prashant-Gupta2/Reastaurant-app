@@ -1,15 +1,10 @@
 import React from 'react'
+import Summary from './components/Summary'
 
 const App = () => {
   return (
-    <div  style={{
-    backgroundImage: "url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4')",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    height: "400px"
-  }}
-  >
-      <nav className="bg-danger text-white d-flex justify-content-around align-items-center py-3">
+    <div>
+      <nav className="bg-danger text-white d-flex justify-content-around align-items-center py-3 shadow">
 
         <h3 className="m-0">ReactMeals</h3>
 
@@ -24,6 +19,18 @@ const App = () => {
         </div>
 
       </nav>
+
+      <div
+        className="d-flex justify-content-center align-items-end"
+        style={{
+          backgroundImage: "url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          height: "400px"
+        }}
+      >
+        <Summary />
+      </div>
     </div>
   )
 }

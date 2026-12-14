@@ -1,11 +1,13 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import Summary from './components/Summary'
 import Meals from './Meals/Meals'
 import Cart from './components/Cart/Cart'
 import Header from './components/Layout/Header'
+import CartProvider from './store/CartProvider'
 
 const App = () => {
   const [cartIsShown, setCartIsShown] = useState(false);
+ 
 
   const showCartHandler = ()=>{
    setCartIsShown(true)
@@ -14,7 +16,7 @@ const App = () => {
     setCartIsShown(false)
   }
   return (
-    <div>
+    <CartProvider>
          <div>
          {cartIsShown && <Cart onClose={hideCartHandler}/>}
          </div>
@@ -34,7 +36,7 @@ const App = () => {
         <Meals/>
       </div>
      
-    </div>
+    </CartProvider>
   )
 }
 

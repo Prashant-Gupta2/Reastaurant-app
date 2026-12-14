@@ -1,6 +1,13 @@
-import React, { Fragment } from 'react'
+import React, { Fragment, useContext } from 'react'
+import CartContext from '../../store/cart-context';
 
-function Header(props) {
+
+function Header(props) { 
+   const cartCtx = useContext(CartContext);
+
+  const numberOfCartItems = cartCtx.items.reduce((currNum, item)=> {
+    return currNum + item.amount
+  },0);
   return (
     <Fragment>
       <nav className="bg-danger text-white d-flex justify-content-around align-items-center py-3 shadow">
@@ -16,7 +23,7 @@ function Header(props) {
           <h5 className="m-0">Your Cart</h5>
 
           <span className="badge bg-success rounded-pill px-3 py-2">
-            0
+           {numberOfCartItems}
           </span>
         </button>
 

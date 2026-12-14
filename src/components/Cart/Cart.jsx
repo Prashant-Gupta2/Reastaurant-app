@@ -31,8 +31,13 @@ function Cart(props) {
 
   const cartItems = Dummy_meals.map((item) => (
     <ul key={item.id} className="list-group mb-2">
-      <li className="list-group-item fw-semibold p-3">
+      <li className="list-group-item fw-semibold p-3 d-flex justify-content-between">
         {item.name}
+
+    <div className="d-flex gap-2">
+     <button className="btn btn-outline-danger fw-bold px-3">−</button>
+     <button className="btn btn-outline-danger fw-bold px-3"> + </button>
+    </div>
       </li>
     </ul>
   ))

@@ -1,7 +1,7 @@
 import React from 'react'
 import Modal from '../UI/Modal'
 
-function Cart() {
+function Cart(props) {
   const Dummy_meals = [
     {
       id: "1",
@@ -38,33 +38,33 @@ function Cart() {
   ))
 
   return (
-      <Modal>  
-    <div className="container mt-5">
-      <div className="card shadow-lg rounded-4 p-4 mx-auto"
-           style={{ maxWidth: "600px" }}>
+    <Modal onClose={props.onClose}>
 
-        <h3 className="fw-bold mb-4">Your Cart</h3>
+      <h3 className="fw-bold mb-4">Your Cart</h3>
 
-        {cartItems}
+      {cartItems}
 
-        <div className="d-flex justify-content-between align-items-center border-top mt-3 pt-3">
-          <p className="fw-bold fs-5 mb-0">Total Amount</p>
-          <p className="fw-bold fs-5 text-success mb-0">$22.9</p>
-        </div>
+      <div className="d-flex justify-content-between align-items-center border-top mt-3 pt-3">
+        <p className="fw-bold fs-5 mb-0">Total Amount</p>
+        <p className="fw-bold fs-5 text-success mb-0">$22.9</p>
+      </div>
 
-        <div className="d-flex justify-content-end gap-2 mt-4">
-          <button className="btn btn-outline-danger rounded-pill px-4">
-            Close
-          </button>
+      <div className="d-flex justify-content-end gap-2 mt-4">
 
-          <button className="btn btn-success rounded-pill px-4">
-            Order
-          </button>
-        </div>
+        <button
+          className="btn btn-outline-danger rounded-pill px-4"
+          onClick={props.onClose}
+        >
+          Close
+        </button>
+
+        <button className="btn btn-success rounded-pill px-4">
+          Order
+        </button>
 
       </div>
-    </div>
-    </Modal>  
+
+    </Modal>
   )
 }
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import Summary from './components/Summary'
 import Meals from './Meals/Meals'
+import Cart from './components/Cart/Cart'
 
 const App = () => {
   return (
@@ -20,7 +21,9 @@ const App = () => {
         </div>
 
       </nav>
-
+         <div>
+          <Cart/>
+         </div>
       <div
         className="d-flex justify-content-center align-items-end"
         style={{
@@ -35,6 +38,7 @@ const App = () => {
       <div>
         <Meals/>
       </div>
+     
     </div>
   )
 }

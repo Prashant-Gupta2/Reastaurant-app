@@ -39,7 +39,8 @@ const Meals = () => {
               ${item.price.toFixed(2)} </p>       
            </div> 
            <form onSubmit={(e)=> e.preventDefault()}>
-                <label className="fw-bold">Amount</label>              <input type="number" className="form-control"
+                <label className="fw-bold">Amount</label>            
+                  <input type="number" className="form-control"
                 style={{width:"55px"}} min="1" max="5" defaultValue="1"
                />   
                <button type="submit" className="btn btn-danger rounded-pill w-100 fw-bold">+ Add</button>   
